@@ -1,0 +1,4232 @@
+{
+	"info": {
+		"_postman_id": "b5a7a5e8-1234-4567-8901-abcdef123456",
+		"name": "OSUS Backend API",
+		"description": "Comprehensive API collection for OSUS Backend Project.\n\n**Environment Setup:**\nThis collection uses the `baseUrl` variable.\n\n- **Production:** `https://api.osus.vertex-wave.tech/api` (Default)\n- **Local:** `http://localhost:3000/api`\n\nTo switch to Local, edit the `baseUrl` variable in the Collection Variables tab or create a Postman Environment.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.osus.vertex-wave.tech/api",
+			"type": "string"
+		},
+		{
+			"key": "baseUrl_Local",
+			"value": "http://localhost:3000/api",
+			"type": "string",
+			"disabled": true
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Auth & User",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"password\": \"password123\",\n    \"phone\": \"+1234567890\",\n    \"role\": \"USER\",\n    \"permissions\": []\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/user/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify OTP",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"john.doe@example.com\",\n    \"otp\": \"123456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/user/verify-otp",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user",
+								"verify-otp"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@osus.com\",\n    \"password\": \"123456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/user/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login (SuperAdmin)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"superadmin@osus.com\",\n    \"password\": \"password123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/user/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Google Login",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/user/google",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user",
+								"google"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Google Callback",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/user/google/callback",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user",
+								"google",
+								"callback"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Resend OTP",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"john.doe@example.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/user/resend-otp",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user",
+								"resend-otp"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Forget Password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"john.doe@example.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/user/forget-password",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user",
+								"forget-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reset Password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"john.doe@example.com\",\n    \"otp\": \"123456\",\n    \"newPassword\": \"newPassword123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/user/reset-password",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user",
+								"reset-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/user/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "USER_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User Profile",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"firstName\": \"John Updated\",\n    \"lastName\": \"Doe Updated\",\n    \"phone\": \"+201000000000\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/user/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "USER_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Users (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/user",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/user/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "USER_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Catalog",
+			"item": [
+				{
+					"name": "Products",
+					"item": [
+						{
+							"name": "Get All Products",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/products?page=1&limit=10&sort=salesCount&order=desc",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										},
+										{
+											"key": "sort",
+											"value": "salesCount",
+											"description": "Sort by: rating, salesCount, viewCount, price, createdAt"
+										},
+										{
+											"key": "order",
+											"value": "desc",
+											"description": "asc or desc"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get All Products (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/products/admin",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products",
+										"admin"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Product by ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/products/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "PRODUCT_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Product by Slug",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/products/slug/:slug",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products",
+										"slug",
+										":slug"
+									],
+									"variable": [
+										{
+											"key": "slug",
+											"value": "modern-gray-sofa"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Product (Admin)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"type": "text",
+											"value": "Modern Luxury Sofa",
+											"description": ""
+										},
+										{
+											"key": "description",
+											"type": "text",
+											"value": "A comfortable and stylish modern luxury sofa for your living room.",
+											"description": ""
+										},
+										{
+											"key": "price",
+											"type": "text",
+											"value": "25000",
+											"description": ""
+										},
+										{
+											"key": "discountPrice",
+											"type": "text",
+											"value": "22000",
+											"description": ""
+										},
+										{
+											"key": "stock",
+											"type": "text",
+											"value": "15",
+											"description": ""
+										},
+										{
+											"key": "category",
+											"type": "text",
+											"value": "60d5ecb8b392d7001f4e3b5e",
+											"description": ""
+										},
+										{
+											"key": "subCategory",
+											"type": "text",
+											"value": "60d5ecb8b392d7001f4e3b5f",
+											"description": ""
+										},
+										{
+											"key": "isActive",
+											"type": "text",
+											"value": "true",
+											"description": ""
+										},
+										{
+											"key": "unitType",
+											"type": "text",
+											"value": "piece",
+											"description": ""
+										},
+										{
+											"key": "slug",
+											"type": "text",
+											"value": "modern-luxury-sofa",
+											"description": ""
+										},
+										{
+											"key": "discount[type]",
+											"type": "text",
+											"value": "percentage",
+											"description": ""
+										},
+										{
+											"key": "discount[value]",
+											"type": "text",
+											"value": "10",
+											"description": ""
+										},
+										{
+											"key": "discount[percentage]",
+											"type": "text",
+											"value": "10",
+											"description": ""
+										},
+										{
+											"key": "discount[startDate]",
+											"type": "text",
+											"value": "2023-01-01",
+											"description": ""
+										},
+										{
+											"key": "discount[endDate]",
+											"type": "text",
+											"value": "2025-12-31",
+											"description": ""
+										},
+										{
+											"key": "attributes[Color]",
+											"type": "text",
+											"value": "Blue",
+											"description": ""
+										},
+										{
+											"key": "attributes[Material]",
+											"type": "text",
+											"value": "Leather",
+											"description": ""
+										},
+										{
+											"key": "images",
+											"type": "file",
+											"src": [],
+											"description": ""
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/products",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Product (Admin)",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Updated Product Name\",\n    \"slug\": \"updated-product-slug\",\n    \"price\": 4500,\n    \"discount\": {\n        \"type\": \"percentage\",\n        \"value\": 10,\n        \"percentage\": 10,\n        \"startDate\": \"2023-01-01\",\n        \"endDate\": \"2023-12-31\"\n    },\n    \"attributes\": {\n        \"Color\": \"Green\",\n        \"Material\": \"Velvet\"\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/products/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "PRODUCT_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Product (Admin)",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/products/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "PRODUCT_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Categories",
+					"item": [
+						{
+							"name": "Get All Categories",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/categories",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"categories"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get All Categories (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/categories/admin",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"categories",
+										"admin"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Category by ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/categories/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"categories",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "CATEGORY_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Category (Admin)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"type": "text",
+											"value": "Living Room",
+											"description": ""
+										},
+										{
+											"key": "slug",
+											"type": "text",
+											"value": "living-room",
+											"description": ""
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"value": "",
+											"description": ""
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/categories",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"categories"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Category (Admin)",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Updated Furniture\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/categories/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"categories",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "CATEGORY_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Category (Admin)",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/categories/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"categories",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "CATEGORY_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Sub-Categories",
+					"item": [
+						{
+							"name": "Get All Sub-Categories",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/sub-categories",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sub-categories"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Sub-Category by ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/sub-categories/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sub-categories",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "SUB_CATEGORY_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Sub-Category (Admin)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"type": "text",
+											"value": "Sofa",
+											"description": ""
+										},
+										{
+											"key": "slug",
+											"type": "text",
+											"value": "sofa",
+											"description": ""
+										},
+										{
+											"key": "category",
+											"type": "text",
+											"value": "CATEGORY_ID",
+											"description": ""
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"value": "",
+											"description": ""
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/sub-categories",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sub-categories"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Sub-Category (Admin)",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Updated Sofa\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/sub-categories/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sub-categories",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "SUB_CATEGORY_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Sub-Category (Admin)",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/sub-categories/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sub-categories",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "SUB_CATEGORY_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Reviews",
+					"item": [
+						{
+							"name": "Get Product Reviews",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/reviews/product/:productId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"reviews",
+										"product",
+										":productId"
+									],
+									"variable": [
+										{
+											"key": "productId",
+											"value": "PRODUCT_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Add Review",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "productId",
+											"type": "text",
+											"value": "PRODUCT_ID",
+											"description": ""
+										},
+										{
+											"key": "rating",
+											"type": "text",
+											"value": "5",
+											"description": ""
+										},
+										{
+											"key": "comment",
+											"type": "text",
+											"value": "Great product!",
+											"description": ""
+										},
+										{
+											"key": "images",
+											"type": "file",
+											"value": "",
+											"description": ""
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/reviews",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"reviews"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Review",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/reviews/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"reviews",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "REVIEW_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "SubCategories",
+					"item": [
+						{
+							"name": "Create SubCategory (Admin)",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "Sofa",
+											"type": "text"
+										},
+										{
+											"key": "slug",
+											"value": "sofa",
+											"type": "text"
+										},
+										{
+											"key": "category",
+											"value": "CATEGORY_ID",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/sub-categories",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sub-categories"
+									]
+								}
+							}
+						},
+						{
+							"name": "Get All SubCategories",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/sub-categories",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sub-categories"
+									]
+								}
+							}
+						},
+						{
+							"name": "Get SubCategory by ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/sub-categories/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sub-categories",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "ID"
+										}
+									]
+								}
+							}
+						},
+						{
+							"name": "Update SubCategory (Admin)",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "New Name",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/sub-categories/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sub-categories",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "ID"
+										}
+									]
+								}
+							}
+						},
+						{
+							"name": "Delete SubCategory (Admin)",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/sub-categories/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sub-categories",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "ID"
+										}
+									]
+								}
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Shopping",
+			"item": [
+				{
+					"name": "Cart",
+					"item": [
+						{
+							"name": "Get My Cart",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/cart",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cart"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Add to Cart",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"productId\": \"PRODUCT_ID\",\n    \"quantity\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/cart",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cart"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Item Quantity",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"quantity\": 2\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/cart/:productId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cart",
+										":productId"
+									],
+									"variable": [
+										{
+											"key": "productId",
+											"value": "PRODUCT_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Remove Item from Cart",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/cart/:productId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cart",
+										":productId"
+									],
+									"variable": [
+										{
+											"key": "productId",
+											"value": "PRODUCT_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Clear Cart",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/cart",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cart"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Orders",
+					"item": [
+						{
+							"name": "Create Order",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"addressId\": \"60d0fe4f5311236168a109ca\",\n    \"cartId\": \"60d0fe4f5311236168a109cb\",\n    \"couponCode\": \"SUMMER2025\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/orders",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"orders"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get My Orders",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/orders",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"orders"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Order by ID (User/Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/orders/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"orders",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "ORDER_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get All Orders (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/orders/admin/all",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"orders",
+										"admin",
+										"all"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Order Status (Admin)",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"status\": \"SHIPPED\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/orders/:id/status",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"orders",
+										":id",
+										"status"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "ORDER_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Wishlist",
+					"item": [
+						{
+							"name": "Get My Wishlist",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/wishlist",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"wishlist"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Toggle Item in Wishlist",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/wishlist/:productId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"wishlist",
+										":productId"
+									],
+									"variable": [
+										{
+											"key": "productId",
+											"value": "PRODUCT_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Remove Item from Wishlist",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/wishlist/:productId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"wishlist",
+										":productId"
+									],
+									"variable": [
+										{
+											"key": "productId",
+											"value": "PRODUCT_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Services",
+			"item": [
+				{
+					"name": "Service Catalog",
+					"item": [
+						{
+							"name": "Get All Services",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/services",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"services"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Service by ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/services/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"services",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "SERVICE_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Service (Admin)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Premium Home Cleaning\",\n    \"description\": \"Full deep cleaning service for your entire home including windows and curtains.\",\n    \"duration\": 180,\n    \"price\": 800,\n    \"isActive\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/services",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"services"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Service (Admin)",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"price\": 550\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/services/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"services",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "SERVICE_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Service (Admin)",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/services/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"services",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "SERVICE_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Reservations",
+					"item": [
+						{
+							"name": "Create Reservation",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"serviceId\": \"66b8f9c2e2a4f1a9b1234567\",\n    \"clientName\": \"Ahmed Ali\",\n    \"phone\": \"01012345678\",\n    \"address\": \"Nasr City, Building 15\",\n    \"date\": \"2026-03-01\",\n    \"startTime\": \"10:00\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/reservations",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"reservations"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get My Reservations",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/reservations/my",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"reservations",
+										"my"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get All Reservations (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/reservations/admin",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"reservations",
+										"admin"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Reservation by ID",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/reservations/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"reservations",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "RESERVATION_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Status (Admin)",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"status\": \"CONFIRMED\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/reservations/:id/status",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"reservations",
+										":id",
+										"status"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "RESERVATION_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Reservation (Admin)",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/reservations/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"reservations",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "RESERVATION_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Design Requests",
+					"item": [
+						{
+							"name": "Submit Request",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"type": "text",
+											"value": "My Dream Home",
+											"description": ""
+										},
+										{
+											"key": "city",
+											"type": "text",
+											"value": "Cairo",
+											"description": ""
+										},
+										{
+											"key": "compound",
+											"type": "text",
+											"value": "Palm Hills",
+											"description": ""
+										},
+										{
+											"key": "area",
+											"type": "text",
+											"value": "200",
+											"description": ""
+										},
+										{
+											"key": "rooms",
+											"type": "text",
+											"value": "3",
+											"description": ""
+										},
+										{
+											"key": "bathrooms",
+											"type": "text",
+											"value": "2",
+											"description": ""
+										},
+										{
+											"key": "planImage",
+											"type": "file",
+											"value": "",
+											"description": ""
+										},
+										{
+											"key": "videoUrl",
+											"type": "text",
+											"value": "",
+											"description": ""
+										},
+										{
+											"key": "notes",
+											"type": "text",
+											"value": "",
+											"description": ""
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/design-requests",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"design-requests"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get My Requests",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/design-requests/my-requests",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"design-requests",
+										"my-requests"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get All Requests (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/design-requests",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"design-requests"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Request Details",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/design-requests/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"design-requests",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "REQUEST_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Generate 3D Model (Existing)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"real_width\": 3000,\n    \"wall_height\": 280,\n    \"wall_thickness\": 15\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/design-requests/:id/generate-3d",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"design-requests",
+										":id",
+										"generate-3d"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "REQUEST_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Status (Admin)",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"status\": \"IN_PROGRESS\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/design-requests/:id/status",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"design-requests",
+										":id",
+										"status"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "REQUEST_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Request (Admin)",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/design-requests/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"design-requests",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "REQUEST_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Complaints",
+					"item": [
+						{
+							"name": "Create Complaint",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Late service\",\n    \"message\": \"The provider arrived late\",\n    \"type\": \"service\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/complaints",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"complaints"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get My Complaints",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/complaints/my",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"complaints",
+										"my"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get All Complaints (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/complaints/admin",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"complaints",
+										"admin"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Complaint by ID",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/complaints/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"complaints",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "COMPLAINT_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Status (Admin)",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"status\": \"RESOLVED\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/complaints/:id/status",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"complaints",
+										":id",
+										"status"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "COMPLAINT_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Complaint (Admin)",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/complaints/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"complaints",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "COMPLAINT_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Property Management",
+			"item": [
+				{
+					"name": "Units",
+					"item": [
+						{
+							"name": "Get All Units",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/units",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"units"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Unit by ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/units/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"units",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "UNIT_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Unit",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Unit 101\",\n    \"address\": \"Downtown\",\n    \"type\": \"Apartment\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/units",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"units"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Unit",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Unit 101 Updated\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/units/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"units",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "UNIT_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Unit",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/units/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"units",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "UNIT_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Spaces",
+					"item": [
+						{
+							"name": "Get Spaces",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/spaces",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"spaces"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Space",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Modern Living Room\",\n    \"description\": \"Spacious living room with large windows\",\n    \"unitId\": \"66b8f9c2e2a4f1a9b1234567\",\n    \"type\": \"Living Room\",\n    \"area\": 35\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/spaces",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"spaces"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Space by ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/spaces/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"spaces",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "SPACE_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Space",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Updated Living Room\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/spaces/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"spaces",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "SPACE_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Space",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/spaces/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"spaces",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "SPACE_ID"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Portfolio",
+			"item": [
+				{
+					"name": "Get Projects",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/portfolio",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"portfolio"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Project by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/portfolio/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"portfolio",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "PROJECT_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Project (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"type": "text",
+											"value": "Modern Villa Project",
+											"description": ""
+										},
+										{
+											"key": "description",
+											"type": "text",
+											"value": "A high-end residential villa project with modern architecture and luxury interiors.",
+											"description": ""
+										},
+										{
+											"key": "type",
+											"type": "text",
+											"value": "Residential",
+											"description": ""
+										},
+										{
+											"key": "area",
+											"type": "text",
+											"value": "450",
+											"description": ""
+										},
+										{
+											"key": "coverImage",
+											"type": "file",
+											"src": [],
+											"description": ""
+										},
+										{
+											"key": "gallery",
+											"type": "file",
+											"src": [],
+											"description": ""
+										},
+										{
+											"key": "isFeatured",
+											"type": "text",
+											"value": "true",
+											"description": ""
+										}
+									]
+								},
+						"url": {
+							"raw": "{{baseUrl}}/portfolio",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"portfolio"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Project (Admin)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Updated Villa\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/portfolio/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"portfolio",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "PROJECT_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Project (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/portfolio/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"portfolio",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "PROJECT_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3D Generation",
+			"item": [
+				{
+					"name": "Generate 3D Model",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "real_width",
+									"value": "3000",
+									"type": "text"
+								},
+								{
+									"key": "wall_height",
+									"value": "280",
+									"type": "text"
+								},
+								{
+									"key": "wall_thickness",
+									"value": "15",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/three-d/generate",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"three-d",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Preview 3D Model",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/three-d/preview?url=MODEL_URL",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"three-d",
+								"preview"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "MODEL_URL"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Banners",
+			"item": [
+				{
+					"name": "Get All Banners",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/banners?isActive=true",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"banners"
+							],
+							"query": [
+								{
+									"key": "isActive",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Banner by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/banners/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"banners",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "BANNER_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Banner (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "order",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/banners",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"banners"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Banner (Admin)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "order",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "isActive",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/banners/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"banners",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "BANNER_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Banner (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/banners/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"banners",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "BANNER_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Tips",
+			"item": [
+				{
+					"name": "Get All Tips",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/tips?isActive=true",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"tips"
+							],
+							"query": [
+								{
+									"key": "isActive",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Tip by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/tips/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"tips",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "TIP_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Tip (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "أخطاء شائعة في تصميم غرفة المعيشة وطرق تجنبها",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "يقع الكثيرون في نفس الأخطاء عند تصميم غرفة المعيشة. لذلك سوف نعرض أهم هذه الأخطاء...",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/tips",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"tips"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Tip (Admin)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Updated Tip Title",
+									"type": "text"
+								},
+								{
+									"key": "isActive",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/tips/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"tips",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "TIP_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Tip (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/tips/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"tips",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "TIP_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Videos",
+			"item": [
+				{
+					"name": "Get All Videos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/videos?isActive=true",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"videos"
+							],
+							"query": [
+								{
+									"key": "isActive",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Video by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/videos/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"videos",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "VIDEO_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Video (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "شاهد كيف تصمم غرفة نوم مثالية بأحدث الألوان والإضاءات",
+									"type": "text"
+								},
+								{
+									"key": "videoUrl",
+									"value": "https://www.youtube.com/watch?v=example",
+									"type": "text"
+								},
+								{
+									"key": "tag",
+									"value": "3D DESIGN",
+									"type": "text"
+								},
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/videos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"videos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Video (Admin)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Updated Video Title",
+									"type": "text"
+								},
+								{
+									"key": "isActive",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/videos/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"videos",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "VIDEO_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Video (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/videos/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"videos",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "VIDEO_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Common & Utilities",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/health",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ping",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/health/ping",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"health",
+								"ping"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Files",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/upload/cloudinary",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"upload",
+								"cloudinary"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Seed Database",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/seed",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"seed"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Coupons",
+			"item": [
+				{
+					"name": "Create Coupon (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/coupons",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"coupons"
+							],
+							"variable": []
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"code\": \"WELCOME10\",\n    \"type\": \"PERCENTAGE\",\n    \"value\": 10,\n    \"minOrderValue\": 500,\n    \"maxDiscount\": 100,\n    \"expirationDate\": \"2026-12-31T23:59:59Z\",\n    \"usageLimit\": 100,\n    \"isActive\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Coupons (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/coupons",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"coupons"
+							],
+							"variable": []
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validate Coupon",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/coupons/validate",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"coupons",
+								"validate"
+							],
+							"variable": [],
+							"query": [
+								{
+									"key": "code",
+									"value": "",
+									"description": ""
+								},
+								{
+									"key": "amount",
+									"value": "",
+									"description": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Coupon by ID (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/coupons/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"coupons",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "ID_VALUE"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Coupon (Admin)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/coupons/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"coupons",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "ID_VALUE"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"value\": 15,\n    \"usageLimit\": 200,\n    \"isActive\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Coupon (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/coupons/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"coupons",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "ID_VALUE"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Addresses",
+			"item": [
+				{
+					"name": "Create Address",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/addresses",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses"
+							],
+							"variable": []
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Home\",\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"recipientName\": \"John Doe\",\n    \"phone\": \"+201000000000\",\n    \"countryCode\": \"+20\",\n    \"governorate\": \"Cairo\",\n    \"city\": \"Cairo\",\n    \"region\": \"Nasr City\",\n    \"street\": \"Abbas El Akkad\",\n    \"fullAddress\": \"15A Abbas El Akkad, Nasr City, Cairo\",\n    \"building\": \"15A\",\n    \"floor\": \"5\",\n    \"apartment\": \"502\",\n    \"additionalInfo\": \"Near Starbucks\",\n    \"isDefault\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Addresses",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/addresses",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses"
+							],
+							"variable": []
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Address by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/addresses/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "ID_VALUE"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Address",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/addresses/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "ID_VALUE"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Work\",\n    \"street\": \"456 Side St\",\n    \"floor\": \"2\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set Default Address",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/addresses/:id/set-default",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses",
+								":id",
+								"set-default"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "ID_VALUE"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Address",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/addresses/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "ID_VALUE"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Contact",
+			"item": [
+				{
+					"name": "Send Contact Message",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"user@example.com\",\n    \"phone\": \"+201234567890\",\n    \"subject\": \"Inquiry\",\n    \"subType\": \"General\",\n    \"description\": \"I am interested in your services.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/contact",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"contact"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Contact Messages (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/contact",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"contact"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Contact Message by ID (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/contact/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"contact",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "CONTACT_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Contact Status (Admin)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"REPLIED\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/contact/:id/status",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"contact",
+								":id",
+								"status"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "CONTACT_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Contact Message (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/contact/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"contact",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "CONTACT_ID"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
